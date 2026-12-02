@@ -109,6 +109,40 @@
       color: var(--muted);
     }
     .hero .meta span::before { content: "· "; color: var(--blue-deep); }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 26px;
+      padding: 10px 16px;
+      border: 1px solid rgba(127, 184, 255, 0.55);
+      border-radius: 999px;
+      color: var(--blue-pale);
+      background: rgba(4, 10, 24, 0.48);
+      font-size: 14px;
+      transition: background .2s ease, border-color .2s ease;
+      overflow-wrap: anywhere;
+      max-width: 100%;
+    }
+    .contact-link:hover {
+      background: rgba(61, 111, 214, 0.2);
+      border-color: var(--blue);
+    }
+    .contact-link .contact-label {
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    @media (max-width: 600px) {
+      .contact-link {
+        margin-top: 22px;
+        font-size: 13px;
+        padding: 9px 13px;
+      }
+    }
+
     .caption {
       position: absolute;
       right: 28px;
@@ -380,6 +414,98 @@
     .pub .yr { color: var(--blue); }
     .pub h3 { color: var(--text); }
     .ads-link { margin-top: 30px; }
+
+
+    /* ---- Adaptación responsive: conserva la estética y evita desbordamientos ---- */
+    img, video, iframe { max-width: 100%; }
+    .wrap { width: min(100%, 1000px); padding-left: clamp(16px, 4vw, 28px); padding-right: clamp(16px, 4vw, 28px); }
+    .pub, .edu, .inst, .entry-head, .topbar, .hero { min-width: 0; }
+    .pub h3, .pub .au, .pub .jn, .edu .where, .edu .note { overflow-wrap: anywhere; }
+    .proposals { table-layout: fixed; }
+    .proposals th, .proposals td { overflow-wrap: anywhere; }
+
+    @media (max-width: 760px) {
+      html { scroll-padding-top: 104px; }
+      body { font-size: 14px; }
+      .topbar .wrap {
+        height: auto;
+        min-height: 0;
+        padding-top: 9px;
+        padding-bottom: 9px;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .topbar .name { font-size: clamp(15px, 4vw, 17px); }
+      .topbar nav {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3px clamp(12px, 4vw, 22px);
+        font-size: 12px;
+        line-height: 1.8;
+      }
+      .hero { min-height: 76svh; min-height: 76vh; }
+      .hero .wrap { padding-bottom: clamp(54px, 10vh, 72px); }
+      .hero h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); line-height: .98; }
+      .hero .intro { max-width: 100%; font-size: clamp(14px, 3.8vw, 16px); }
+      .hero .meta { gap: 5px 14px; }
+      .caption { right: 16px; bottom: 10px; max-width: 80%; text-align: right; }
+      section { padding: clamp(54px, 10vw, 76px) 0 34px; }
+      .entry-head { grid-template-columns: 30px minmax(0, 1fr); gap: 8px 12px; margin-bottom: 26px; }
+      .entry-head p { grid-column: 2; }
+      .pub { grid-template-columns: minmax(0, 1fr); gap: 7px; padding: clamp(16px, 4vw, 22px); }
+      .pub .yr { font-size: 12px; }
+      .pub h3 { font-size: clamp(1rem, 4vw, 1.08rem); }
+      .pub .lead-tag { margin-left: 0; margin-top: 7px; }
+      .instruments { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+      .inst { min-height: 250px; padding: 26px 22px; }
+      /* En pantallas táctiles, la imagen y la información no dependen de hover. */
+      .inst::before, .inst::after { opacity: 1; }
+      .inst .credit { opacity: 1; }
+      .inst p { color: #dfe8f8; }
+      .inst .code { color: var(--blue-pale); }
+      .edu { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+      .proposals { display: block; width: 100%; border-collapse: separate; border-spacing: 0; }
+      .proposals thead { display: none; }
+      .proposals tbody, .proposals tr { display: block; width: 100%; }
+      .proposals tr {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .proposals td {
+        display: grid;
+        grid-template-columns: minmax(92px, 32%) minmax(0, 1fr);
+        gap: 10px;
+        padding: 5px 0;
+        border: 0;
+        font-size: 13px;
+      }
+      .proposals td::before {
+        color: var(--blue);
+        font-size: 10px;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        font-weight: 600;
+      }
+      .proposals td:nth-child(1)::before { content: "Observatory"; }
+      .proposals td:nth-child(2)::before { content: "Programme"; }
+      .proposals td:nth-child(3)::before { content: "Role"; }
+      .proposals td:nth-child(4)::before { content: "Requested"; }
+      .proposals .hide-sm { display: grid; }
+      footer .wrap { flex-direction: column; gap: 6px; }
+    }
+
+    @media (max-width: 380px) {
+      .topbar nav { column-gap: 10px; font-size: 11px; }
+      .hero h1 { font-size: clamp(2.35rem, 10.5vw, 2.8rem); }
+      .proposals td { grid-template-columns: minmax(82px, 30%) minmax(0, 1fr); gap: 7px; }
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      .inst::before, .inst::after { opacity: 1; }
+      .inst .credit { opacity: 1; }
+    }
   </style>
 </head>
 <body>
@@ -410,6 +536,10 @@
         <span>Mergers of galaxies</span>
         <span>Cold gas kinematics</span>
       </div>
+      <a class="contact-link" href="mailto:monica.islallave@unibo.it" aria-label="Email Mónica Isla Llave">
+        <span class="contact-label">Contact</span>
+        <span>monica.islallave@unibo.it</span>
+      </a>
     </div>
     <div class="caption">Image credit: NASA, ESA, CSA, and STScI</div>
   </header>
@@ -606,7 +736,8 @@
       li.className = "pub";
       li.innerHTML = `
         <div class="yr">${p.year}</div>
-        <div>
+        <div class="pub-details">
+          <h3><a href="${p.url}" target="_blank" rel="noopener noreferrer">${p.title}</a>${p.lead ? '<span class="lead-tag">First author</span>' : ''}</h3>
           <div class="au">${p.authors}</div>
           <div class="jn">${p.journal}</div>
         </div>
