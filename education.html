@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Education · Mónica Natalia Isla Llave</title>
+  <meta name="description" content="Mónica Isla Llave, PhD candidate in Astrophysics at the University of Bologna and INAF. Galaxy formation, SMBHs and protoclusters.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="sub">
+
+  <div class="topbar">
+    <div class="wrap">
+      <a class="name" href="index.html" title="Home">Mónica Natalia Isla Llave</a>
+      <nav aria-label="Main">
+        <a href="papers.html">Papers</a>
+        <a href="telescopes.html">Telescopes</a>
+        <a href="observing-time.html">Observing time</a>
+        <a href="education.html" aria-current="page">Education</a>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+  <section id="education">
+    <div class="wrap">
+      <div class="entry-head">
+        <h1>Education</h1>
+        <p>Degrees, research stays and scholarships.</p>
+      </div>
+
+      <div class="subhead">Scholarships</div>
+      <ul class="scholarships">
+        <li><strong>Reale Collegio di Spagna, Bologna</strong> · 2025 – 2027 · Scholarship for Spanish and Portuguese PhD students</li>
+        <li><strong>University of Bologna Scholarship for international students</strong> · 2022 </li>
+      </ul>
+
+      <div class="sky" data-kind="constellation">
+        <p class="sky-hint">Cassiopeia. Select a star, or move the slider, to follow the path through time.</p>
+        <svg viewBox="0 0 900 480" role="group" aria-label="Education stages on the constellation Cassiopeia"></svg>
+        <input class="sky-range" type="range" min="0" max="4" value="0" step="1" aria-label="Stage, in chronological order">
+        <div class="sky-card" aria-live="polite"></div>
+      </div>
+
+      <!-- Data for the constellation (not shown on screen) -->
+      <ul class="timeline" hidden>
+        <li class="edu">
+          <div class="when">2024 – present</div>
+          <div>
+            <h3>PhD in Astrophysics</h3>
+            <div class="where">Alma Mater Studiorum University of Bologna &amp; INAF–OAS</div>
+          </div>
+        </li>
+        <li class="edu">
+          <div class="when">Sep 2026 – Mar 2027</div>
+          <div>
+            <h3>Research semester</h3>
+            <div class="where">Kapteyn Institute, University of Groningen</div>
+            <div class="note">Marco Polo mobility scholarship</div>
+          </div>
+        </li>
+        <li class="edu">
+          <div class="when">2022 – 2024</div>
+          <div>
+            <h3>Master in Astrophysics</h3>
+            <div class="where">Alma Mater Studiorum University of Bologna</div>
+            <div class="note">Thesis: Physical properties of AGN and their host galaxies in z ∼ 4 protoclusters. Graduated 110/110 cum laude.</div>
+          </div>
+        </li>
+        <li class="edu">
+          <div class="when">2021 – 2022</div>
+          <div>
+            <h3>Physics, final year</h3>
+            <div class="where">University of La Laguna</div>
+            <div class="note">SICUE mobility programme, focused on astrophysics courses.</div>
+          </div>
+        </li>
+        <li class="edu">
+          <div class="when">2018 – 2022</div>
+          <div>
+            <h3>Bachelor in Physics</h3>
+            <div class="where">University of Cantabria</div>
+            <div class="note">Thesis: Halo mass measurements with the kinetic Sunyaev-Zeldovich effect.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year"></span> Mónica Natalia Isla Llave</span>
+      <span><a href="https://www.oas.inaf.it/en/" target="_blank" rel="noopener noreferrer">Istituto Nazionale di Astrofisica · Bologna</a></span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/sky.js"></script>
+  <script src="js/galaxies.js"></script>
+</body>
+</html>
