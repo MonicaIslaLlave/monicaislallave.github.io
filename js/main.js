@@ -14,15 +14,6 @@ if (list) {
       </div>
     `;
     list.appendChild(li);
-    if (p.facts) {
-      const facts = document.getElementById("pub-facts");
-      if (facts) p.facts.forEach(([big, label, sub]) => {
-        const d = document.createElement("div");
-        d.className = "fact";
-        d.innerHTML = `<strong>${big}</strong><span>${label}</span><em>${sub}</em>`;
-        facts.appendChild(d);
-      });
-    }
   });
 }
 
