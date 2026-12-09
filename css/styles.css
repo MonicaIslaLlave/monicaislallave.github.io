@@ -795,17 +795,12 @@ button, input { font-family: "Inter", system-ui, sans-serif; }
   .obs-body dl div:last-child { text-align: left; }
   .obs-time { font-size: 1.7rem; }
 
-  /* Education: scholarships under the title, constellation on the right */
-  #education .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; column-gap: 28px; align-content: start; }
-  #education .entry-head { grid-column: 1; grid-row: 1; }
-  #education .subhead, #education .scholarships { grid-column: 1; }
-  #education .subhead { grid-row: 2; align-self: start; margin: 0; }
-  #education .scholarships { grid-row: 2; align-self: start; margin: 34px 0 0; }
-  #education .sky { grid-column: 2; grid-row: 1 / span 2; align-self: start; margin: 0; padding: 12px 14px; }
-  .sky svg { height: min(420px, calc(100vh - 390px)); min-height: 200px; }
-  .sky-range { margin: 6px 0; }
-  .sky-card { grid-template-columns: 130px 1fr; min-height: 118px; padding: 10px 14px; gap: 4px 14px; }
-  .sky-card h3 { font-size: 1.15rem; }
+  /* Education: large constellation across the page, scholarships below it */
+  #education .sky { margin: 0; padding: 18px 22px; }
+  .sky svg { height: min(600px, 66vh); min-height: 320px; }
+  .sky-range { margin: 10px 0; }
+  .sky-card { grid-template-columns: 170px 1fr; min-height: 110px; padding: 14px 20px; gap: 4px 24px; }
+  #education .subhead { margin: 40px 0 14px; }
 }
 @media (min-width: 761px) and (max-height: 700px) {
   .home .hero .wrap { padding-top: 20px; padding-bottom: 36px; }
@@ -917,7 +912,6 @@ button, input { font-family: "Inter", system-ui, sans-serif; }
   .obs-img { flex: 1; height: auto; min-height: 18vh; }
   .obs-body { flex: 0 0 auto; }
   .obs-body p { flex: 0 0 auto; }
-  #education .wrap { grid-template-rows: auto 1fr; }
 }
 
 /* ---- Papers: deterministic heights so the page never overflows ---- */
@@ -931,21 +925,6 @@ button, input { font-family: "Inter", system-ui, sans-serif; }
 
 @media (min-width: 941px) {
   .obs-body h2 { min-height: 2.5em; }
-}
-
-/* ---- Education: same structure as Papers (title row, then content filling the window) ---- */
-@media (min-width: 941px) {
-  #education .wrap { grid-template-rows: auto 1fr; }
-  #education .entry-head { grid-column: 1 / -1; grid-row: 1; }
-  #education .subhead { grid-row: 2; }
-  #education .scholarships { grid-row: 2; }
-  #education .sky { grid-column: 2; grid-row: 2; align-self: stretch; display: flex; flex-direction: column; padding: 18px 20px; }
-  .sky svg { flex: 1; min-height: 0; height: auto; }
-  .sky-card { min-height: 130px; }
-}
-
-@media (min-width: 941px) {
-  .sky svg { flex: 1 1 0; height: 0; min-height: 200px; }
 }
 
 @media (min-width: 941px) and (max-height: 940px) {
